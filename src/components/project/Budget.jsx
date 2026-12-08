@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from "react";
-import { defaultSections, estCalcTotals, isFeeSec, estSectionTotal, estRowTotal, estNum, estFmt, buildActualsFromEstimate, syncActualsWithEstimate, actualsRowExpenseTotal, actualsRowEffective, actualsRowFinalsTotal, actualsRowFinalsEffective, actualsSectionExpenseTotal, actualsSectionEffective, actualsSectionZohoTotal, actualsGrandExpenseTotal, actualsGrandEffective, actualsGrandZohoTotal, actualsRowSpend, actualsSectionSpend, actualsGrandSpend, ACTUALS_STATUSES, getEstPhases, flattenPhaseSectionsForActuals, estCalcCombinedTotals } from "../../utils/helpers";
+import { defaultSections, estCalcTotals, isFeeSec, estSectionTotal, estRowTotal, estNum, estFmt, buildActualsFromEstimate, syncActualsWithEstimate, actualsRowExpenseTotal, actualsRowEffective, actualsRowFinalsTotal, actualsRowFinalsEffective, actualsSectionExpenseTotal, actualsSectionEffective, actualsSectionZohoTotal, actualsGrandExpenseTotal, actualsGrandEffective, actualsGrandZohoTotal, actualsRowSpend, actualsSectionSpend, actualsGrandSpend, ACTUALS_STATUSES, getEstPhases, flattenPhaseSectionsForActuals, estCalcCombinedTotals, estCalcPhaseTotals } from "../../utils/helpers";
 import { EST_F, EST_LS, EST_LS_HDR, EST_SA_FIELDS, ESTIMATE_INIT, EST_YELLOW } from "../ui/DocHelpers";
 import { downloadStyledXlsx } from "../../utils/templateExport";
 
@@ -181,6 +181,15 @@ export default function Budget({
     const estPhases = getEstPhases(latestEst);
     const estSections = flattenPhaseSectionsForActuals(estPhases);
     const estTotals = estCalcCombinedTotals(estPhases);
+    // Production-fee rows are a % of their OWN phase's non-fee subtotal, not
+    // the subtotal combined across every phase — otherwise a multi-phase
+    // estimate (e.g. "Main Shoot" + "Video Pick Up") has every phase's fee
+    // rows compute off the same inflated combined number, duplicating one
+    // phase's fee amount into every other phase's fee section.
+    const subtotalsBySection = estPhases.flatMap(ph => {
+      const phSubtotal = estCalcPhaseTotals(ph).subtotal;
+      return (ph.sections || []).map(() => phSubtotal);
+    });
     // Tracker logo is independent of the estimate's own logo — defaults to
     // mirroring it, but an explicit override (including "removed", stored as
     // null) sticks even if the underlying estimate's logo later changes.
@@ -495,7 +504,7 @@ export default function Budget({
           let estVal = estRow ? estRowTotal(estRow) : 0;
           if (_isFeeSec && estRow && !estRow.manualRate) {
             const pctMatch = (estRow.notes || "").match(/(\d+(?:\.\d+)?)%/);
-            if (pctMatch) estVal = estTotals.subtotal * (parseFloat(pctMatch[1]) / 100);
+            if (pctMatch) estVal = subtotalsBySection[si] * (parseFloat(pctMatch[1]) / 100);
           }
           const actVal = actualsRowEffective(row);
           const finVal = estNum(row.zohoAmount);
@@ -517,7 +526,7 @@ export default function Budget({
         });
         const secEstTotal = estSec ? (_isFeeSec ? estSec.rows.reduce((sum, row) => {
           const pctMatch = !row.manualRate && (row.notes || "").match(/(\d+(?:\.\d+)?)%/);
-          if (pctMatch) return sum + estTotals.subtotal * (parseFloat(pctMatch[1]) / 100);
+          if (pctMatch) return sum + subtotalsBySection[si] * (parseFloat(pctMatch[1]) / 100);
           return sum + estRowTotal(row);
         }, 0) : estSectionTotal(estSec)) : 0;
         rows.push({ ref: "", desc: "SECTION TOTAL", notes: "", days: "", qty: "", rate: "",
@@ -684,7 +693,7 @@ export default function Budget({
                 const estSec = estSections[si];
                 const estSecTot = estSec ? (isFeeSec(estSec) ? estSec.rows.reduce((sum, row) => {
                   const pctMatch = !row.manualRate && (row.notes || "").match(/(\d+(?:\.\d+)?)%/);
-                  if (pctMatch) return sum + estTotals.subtotal * (parseFloat(pctMatch[1]) / 100);
+                  if (pctMatch) return sum + subtotalsBySection[si] * (parseFloat(pctMatch[1]) / 100);
                   return sum + estRowTotal(row);
                 }, 0) : estSectionTotal(estSec)) : 0;
                 const actExp = actualsSectionEffective(sec);
@@ -731,7 +740,7 @@ export default function Budget({
                 const estSec = estSections[si];
                 const secEstTotal = estSec ? (isFeeSec(estSec) ? estSec.rows.reduce((sum, row) => {
                   const pctMatch = !row.manualRate && (row.notes || "").match(/(\d+(?:\.\d+)?)%/);
-                  if (pctMatch) return sum + estTotals.subtotal * (parseFloat(pctMatch[1]) / 100);
+                  if (pctMatch) return sum + subtotalsBySection[si] * (parseFloat(pctMatch[1]) / 100);
                   return sum + estRowTotal(row);
                 }, 0) : estSectionTotal(estSec)) : 0;
                 return (
@@ -759,7 +768,7 @@ export default function Budget({
                     let estVal = estRow ? estRowTotal(estRow) : 0;
                     if (_isFeeSec && estRow && !estRow.manualRate) {
                       const pctMatch = (estRow.notes || "").match(/(\d+(?:\.\d+)?)%/);
-                      if (pctMatch) estVal = estTotals.subtotal * (parseFloat(pctMatch[1]) / 100);
+                      if (pctMatch) estVal = subtotalsBySection[si] * (parseFloat(pctMatch[1]) / 100);
                     }
                     const expTotal = actualsRowExpenseTotal(row);
                     const finalsExpTotal = actualsRowFinalsTotal(row);
