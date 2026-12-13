@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { estFmt, estRowTotal, estSectionTotal, isFeeSec, PRINT_CLEANUP_CSS, getEstPhases, estCalcPhaseTotals, estCalcCombinedTotals, flattenPhaseSections, emptyPhase } from "../../utils/helpers";
-import { EstHl, EstCell, EstSignaturePad, EST_F, EST_LS, EST_LS_HDR, EST_YELLOW, EST_SA_FIELDS, DEFAULT_TCS, ESTIMATE_INIT } from "../ui/DocHelpers";
+import { EstHl, EstCell, EstSignaturePad, EST_F, EST_LS, EST_LS_HDR, EST_YELLOW, EST_SA_FIELDS, DEFAULT_TCS, DEFAULT_SA_INTRO, ESTIMATE_INIT } from "../ui/DocHelpers";
 import { CSLogoSlot } from "../ui/DocHelpers";
 import { downloadStyledXlsxMultiSheet } from "../../utils/templateExport";
 
@@ -100,6 +100,8 @@ function EstimateView({ estData, onSet: _rawOnSet, exchangeRate = 0.27, pendingR
     if (activePhase > phases.length - 1) setActivePhase(Math.max(0, phases.length - 1));
   }, [phases.length]);
   const saFields = estData.saFields || (() => { const init = {}; EST_SA_FIELDS.forEach((f,i) => { init[i] = f.defaultValue; }); return init; })();
+  const saLabels = estData.saLabels || (() => { const init = {}; EST_SA_FIELDS.forEach((f,i) => { init[i] = f.label; }); return init; })();
+  const saIntro = estData.saIntro ?? DEFAULT_SA_INTRO;
   const tcsText = estData.tcsText || DEFAULT_TCS;
   const saSigs = estData.saSigs || {};
   const prodLogo = estData.prodLogo || null;
@@ -475,7 +477,7 @@ function EstimateView({ estData, onSet: _rawOnSet, exchangeRate = 0.27, pendingR
     const servicesBlocks = [{
       title: "PRODUCTION SERVICES AGREEMENT",
       columns: [{key:"label",label:"Field"},{key:"value",label:"Value"}],
-      rows: EST_SA_FIELDS.map((f,i)=>({ label: f.label, value: saFields[i] || "" })),
+      rows: EST_SA_FIELDS.map((f,i)=>({ label: saLabels[i] ?? f.label, value: saFields[i] || "" })),
     }, {
       title: "SIGNATURES",
       columns: [{key:"label",label:"Field"},{key:"value",label:"Value"}],
@@ -877,13 +879,13 @@ function EstimateView({ estData, onSet: _rawOnSet, exchangeRate = 0.27, pendingR
           {EST_SA_FIELDS.map((f,i)=>(
             <div key={i} style={{display:"flex",borderBottom:"1px solid #eee",minHeight:32}}>
               <div style={{width:220,minWidth:220,padding:"8px 12px",background:"#fafafa",borderRight:"1px solid #eee"}}>
-                <span style={{fontFamily:EST_F,fontSize:10,fontWeight:500,letterSpacing:EST_LS}}>{f.label}</span></div>
+                <EstCell value={saLabels[i] ?? f.label} onChange={v=>onSet(d=>({...d,saLabels:{...(d.saLabels||saLabels),[i]:v}}))} style={{fontWeight:500}} /></div>
               <div style={{flex:1,padding:"8px 12px"}}>
                 <EstCell value={saFields[i]} onChange={v=>onSet(d=>({...d,saFields:{...(d.saFields||saFields),[i]:v}}))} multiline /></div>
             </div>
           ))}
           <div style={{fontFamily:EST_F,fontSize:9,letterSpacing:EST_LS,lineHeight:1.6,color:"#666",marginTop:12,padding:"0 12px"}}>
-            This Commercial Term Sheet and including the General Terms and Conditions (together the "Agreement") together constitute an agreement under which the Supplier agrees to provide the Commissioner with certain production services.
+            <EstCell value={saIntro} onChange={v=>onSet(d=>({...d,saIntro:v}))} multiline style={{fontFamily:EST_F,fontSize:9,letterSpacing:EST_LS,lineHeight:1.6,color:"#666"}} />
           </div>
           <div style={{background:"#000",color:"#fff",fontFamily:EST_F,fontSize:10,fontWeight:700,letterSpacing:EST_LS_HDR,textAlign:"center",padding:"4px 0",textTransform:"uppercase",marginTop:24}}>SIGNATURE</div>
           <div style={{display:"flex",borderBottom:"1px solid #eee"}}>
