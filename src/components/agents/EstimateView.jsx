@@ -92,6 +92,14 @@ function EstimateView({ estData, onSet: _rawOnSet, exchangeRate = 0.27, pendingR
   // Backfill the standard Notes clause for estimates saved before it existed —
   // only when notes is still blank, so anything actually typed is untouched.
   const ts = estData.ts ? { ...estData.ts, notes: estData.ts.notes || ESTIMATE_INIT.ts.notes } : ESTIMATE_INIT.ts;
+  // Saved filename: "CLIENT | PRODUCTION ESTIMATE V1" (client from the top
+  // sheet, title as typed). Client is skipped while still the placeholder.
+  const estFileLabel = () => {
+    const clean = (v) => String(v || "").replace(/[\\/:*?"<>]/g, "").replace(/\s+/g, " ").trim();
+    const title = clean(ts.version) || "PRODUCTION ESTIMATE";
+    const client = clean(ts.client).toUpperCase();
+    return client && client !== "[CLIENT]" ? `${client} | ${title}` : title;
+  };
   // ── Phases: an estimate is a list of phases, each its own sections/subtotal/VAT.
   // Legacy estimates (flat `sections`, no `phases`) are normalized into one
   // implicit, untitled phase — they render exactly as before, no phase chrome
@@ -323,9 +331,8 @@ function EstimateView({ estData, onSet: _rawOnSet, exchangeRate = 0.27, pendingR
         });
       }
       // Filename browsers default "Save as PDF" to (via document.title below) —
-      // just the top-bar document title as typed, e.g. "PRODUCTION ESTIMATE V2 - MONTANA 5 Cast".
-      const sanitizeForFilename = (s) => (s || "").trim().replace(/[\\/:*?"<>|]/g, "");
-      const docTitle = sanitizeForFilename(ts.version) || "Production Estimate";
+      // "CLIENT | PRODUCTION ESTIMATE V1", see estFileLabel.
+      const docTitle = estFileLabel();
       clone.style.padding="0";clone.style.maxWidth="none";clone.style.width="100%";clone.style.minWidth="0";
       const iframe=document.createElement("iframe");iframe.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;border:none;z-index:-9999;opacity:0;";document.body.appendChild(iframe);
       const _d=iframe.contentDocument;_d.open();_d.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${docTitle}</title><style>@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;700&display=swap");*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important;}body{background:#fff;font-family:"Avenir","Nunito Sans",sans-serif;font-size:10px;color:#1a1a1a;margin:0;padding:0;}[data-page]+[data-page]{break-before:page;}@page{size:A4;margin:10mm 12mm;}@media print{*{overflow:visible!important;}}${PRINT_CLEANUP_CSS}</style></head><body></body></html>`);_d.close();_d.body.appendChild(_d.adoptNode(clone));const prevTitle=document.title;document.title=docTitle;const restoreTitle=()=>{document.title=prevTitle;document.body.removeChild(iframe);window.removeEventListener("afterprint",restoreTitle);};window.addEventListener("afterprint",restoreTitle);setTimeout(()=>{_d.querySelectorAll('[class*="lusha"],[id*="lusha"],[class*="Lusha"],[id*="Lusha"],[data-lusha],[class*="chrome-extension"],[id*="chrome-extension"],[class*="grammarly"],[id*="grammarly"],[class*="lastpass"],[id*="lastpass"],[class*="honey"],[id*="honey"]').forEach(el=>el.remove());iframe.contentWindow.focus();iframe.contentWindow.print();},300);
@@ -497,9 +504,8 @@ function EstimateView({ estData, onSet: _rawOnSet, exchangeRate = 0.27, pendingR
     // ── Notes (free text, one row per line) ──
     const notesBlocks = [{ title: "NOTES", columns: [{key:"text",label:"Text"}], rows: notesText.split("\n").filter(l=>l.trim()).map(l=>({text:l})) }];
 
-    // Filename is just the top-bar document title as typed, matching PDF export.
-    const sanitizeForFilename = (s) => (s || "").trim().replace(/[\\/:*?"<>|]/g, "");
-    const docLabel = sanitizeForFilename(ts.version) || "Production Estimate";
+    // Filename matches PDF export: "CLIENT | PRODUCTION ESTIMATE V1".
+    const docLabel = estFileLabel();
     downloadStyledXlsxMultiSheet([
       { name: "Top Sheet", blocks: topSheetBlocks, title: docLabel },
       { name: "Estimate", blocks: estimateBlocks, title: docLabel },
