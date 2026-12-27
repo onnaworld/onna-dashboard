@@ -328,11 +328,11 @@ export default function Travel({
             {/* Top bar */}
             <div style={{padding:isMobile?"16px 12px 0":"40px 40px 0"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4}}>
-                <CSLogoSlot label="Production Logo" image={tiData.productionLogo} onUpload={v=>tiU("productionLogo",v)} onRemove={()=>tiU("productionLogo",null)}/>
                 <div style={{display:"flex",gap:16,alignItems:"center",marginTop:-3}}>
                   <CSLogoSlot label="Agency Logo" image={tiData.agencyLogo} onUpload={v=>tiU("agencyLogo",v)} onRemove={()=>tiU("agencyLogo",null)}/>
                   <CSLogoSlot label="Client Logo" image={tiData.clientLogo} onUpload={v=>tiU("clientLogo",v)} onRemove={()=>tiU("clientLogo",null)}/>
                 </div>
+                <CSLogoSlot label="Production Logo" align="flex-end" image={tiData.productionLogo} onUpload={v=>tiU("productionLogo",v)} onRemove={()=>tiU("productionLogo",null)}/>
               </div>
               <div style={{borderBottom:"2.5px solid #000",marginBottom:16}}/>
             </div>

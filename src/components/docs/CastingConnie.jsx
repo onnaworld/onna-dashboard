@@ -1,7 +1,7 @@
 import React, { useState, useRef, useImperativeHandle } from "react";
 import { PRINT_CLEANUP_CSS } from "../../utils/helpers";
 import { showAlert } from "../../utils/modal";
-import { validateImg, CS_FONT, CSLogoSlot } from "../ui/DocHelpers";
+import { OMark, validateImg, CS_FONT, CSLogoSlot } from "../ui/DocHelpers";
 
 let _castId = 0;
 const mkCastRole = () => ({ id: "cr" + (++_castId), name: "", description: "" });
@@ -299,14 +299,14 @@ ${PRINT_CLEANUP_CSS}
 
       <div ref={printRef} data-cast-print="1" style={{ padding: "8px 10px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4, flexWrap: _fitMobile ? "wrap" : "nowrap", gap: _fitMobile ? 8 : 0 }}>
-          <img src="/onna-default-logo.png" alt="ONNA" style={{ maxHeight: 30, maxWidth: 120, objectFit: "contain" }} />
-          <div style={{ fontFamily: F, fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase" }}>CASTING DECK</div>
           <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
             <div data-hide="1"><CSLogoSlot label="Agency Logo" image={project.agencyLogo} onUpload={v => setProject(p => ({ ...p, agencyLogo: v }))} onRemove={() => setProject(p => ({ ...p, agencyLogo: null }))} /></div>
             <div data-hide="1"><CSLogoSlot label="Client Logo" image={project.clientLogo} onUpload={v => setProject(p => ({ ...p, clientLogo: v }))} onRemove={() => setProject(p => ({ ...p, clientLogo: null }))} /></div>
             {project.agencyLogo && <img data-print-only="1" src={project.agencyLogo} alt="" style={{ maxHeight: 30, maxWidth: 120, objectFit: "contain", display: "none" }} />}
             {project.clientLogo && <img data-print-only="1" src={project.clientLogo} alt="" style={{ maxHeight: 30, maxWidth: 120, objectFit: "contain", display: "none" }} />}
           </div>
+          <div style={{ fontFamily: F, fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase" }}>CASTING DECK</div>
+          <OMark hidden={project.hideLogo} onHide={() => setProject(p => ({ ...p, hideLogo: true }))} onShow={() => setProject(p => ({ ...p, hideLogo: false }))} />
         </div>
         <div style={{ borderBottom: "2.5px solid #000", marginBottom: 16 }} />
         <div style={{ display: "flex", gap: _fitMobile ? 8 : 12, marginBottom: 6, flexWrap: "wrap", justifyContent: "space-between" }}>

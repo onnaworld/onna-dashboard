@@ -138,7 +138,7 @@ if (typeof window !== "undefined") {
 // ─── EstimateView — shared BudgetConnie rendering ─────────────────────────────
 const _LG_CARD = {width:380,background:"#fff",borderRadius:20,padding:"44px 40px 40px",boxShadow:"0 8px 40px rgba(0,0,0,0.1)",border:"1px solid rgba(0,0,0,0.07)"};
 const _LG_WRAP = {minHeight:"100vh",display:"flex",alignItems:"center",justifyContent:"center",background:"#f5f5f7",fontFamily:"-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif"};
-const LgLogo = () => <div style={{marginBottom:32,textAlign:"center"}}><img src="/onna-default-logo.png" alt="ONNA" style={{height:36,width:"auto"}}/></div>;
+const LgLogo = () => <div style={{marginBottom:32,textAlign:"center"}}><img src="/onna-wordmark-logo.png" alt="ONNA" style={{height:36,width:"auto"}}/></div>;
 const LgIn = ({label,id,type="text",value,onChange,onEnter,placeholder,autoFocus,hasErr}) => (
   <div>
     <div style={{fontSize:11,fontWeight:600,color:"#6e6e73",letterSpacing:"0.05em",textTransform:"uppercase",marginBottom:6}}>{label}</div>
@@ -683,7 +683,7 @@ function OnnaDashboardInner() {
 
   // ── Auto-populate default logo for all document types on mount ────────────
   useEffect(() => {
-    const LOGO_VER = "v6"; // bump to force re-apply default logo to all docs
+    const LOGO_VER = "v7"; // bump to force re-apply default logo to all docs
     const alreadyApplied = localStorage.getItem('onna_logo_ver') === LOGO_VER;
     const logoImg = new Image(); logoImg.crossOrigin = "anonymous";
     logoImg.onload = () => {
@@ -727,6 +727,12 @@ function OnnaDashboardInner() {
           Object.keys(s).forEach(k => { if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k])) { if (s[k].prodLogo !== null && (!s[k].prodLogo || force)) { s[k].prodLogo = dataUrl; changed = true; } } });
           return changed ? s : prev;
         });
+        // Travel itineraries, dietaries, recce reports (same shape: pid -> [docs])
+        [setTravelItineraryStore, setDietaryStore, setRecceReportStore].forEach(setS => setS(prev => {
+          let changed = false; const s = JSON.parse(JSON.stringify(prev || {}));
+          Object.keys(s).forEach(k => { if (Array.isArray(s[k])) s[k].forEach(doc => { if (doc && doc.productionLogo !== null && (!doc.productionLogo || force)) { doc.productionLogo = dataUrl; changed = true; } }); });
+          return changed ? s : prev;
+        }));
         localStorage.setItem('onna_logo_ver', LOGO_VER);
       } catch {}
     };

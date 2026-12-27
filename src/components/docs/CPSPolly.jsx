@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, useImperativeHandle } from "react";
 import { PRINT_CLEANUP_CSS } from "../../utils/helpers";
 import { showAlert, showPrompt } from "../../utils/modal";
-import { CSEditField, SignaturePad, CSEditTextarea, CSLogoSlot, CSResizableImage, CSXbtn, CSAddBtn, validateImg } from "../ui/DocHelpers";
+import { OMark, CSEditField, SignaturePad, CSEditTextarea, CSLogoSlot, CSResizableImage, CSXbtn, CSAddBtn, validateImg } from "../ui/DocHelpers";
 
 const CPS_F = "'Avenir', 'Avenir Next', 'Nunito Sans', sans-serif";
 const CPS_LS = 0.5;
@@ -560,13 +560,12 @@ ${PRINT_CLEANUP_CSS}
 
       <div ref={printRef} style={{ padding: "20px 12px" }}>
         {project.hideLogo ? (
-          <div className="cps-noprint" onClick={() => setProject(p => ({ ...p, hideLogo: false }))} style={{ fontFamily: CPS_F, fontSize: 8, fontWeight: 700, letterSpacing: CPS_LS, color: "#999", cursor: "pointer", border: "1px dashed #ddd", borderRadius: 4, padding: "3px 8px", display: "inline-block", marginBottom: 4 }}
-            onMouseEnter={e => { e.currentTarget.style.color = "#333"; e.currentTarget.style.borderColor = "#999"; }} onMouseLeave={e => { e.currentTarget.style.color = "#999"; e.currentTarget.style.borderColor = "#ddd"; }}>+ ADD LOGO</div>
+          <div className="cps-noprint" onClick={() => setProject(p => ({ ...p, hideLogo: false }))} style={{ fontFamily: CPS_F, fontSize: 8, fontWeight: 700, letterSpacing: CPS_LS, color: "#999", cursor: "pointer", border: "1px dashed #ddd", borderRadius: 4, padding: "3px 8px", display: "table", marginLeft: "auto", marginBottom: 4 }}
+            onMouseEnter={e => { e.currentTarget.style.color = "#333"; e.currentTarget.style.borderColor = "#999"; }} onMouseLeave={e => { e.currentTarget.style.color = "#999"; e.currentTarget.style.borderColor = "#ddd"; }}>+ ONNA O</div>
         ) : (
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4, flexWrap: _fitMobile ? "wrap" : "nowrap", gap: _fitMobile ? 8 : 0 }}>
-            <img src="/onna-default-logo.png" alt="ONNA" style={{ maxHeight: 30, maxWidth: 120, objectFit: "contain" }} />
-            <span className="cps-noprint" onClick={() => setProject(p => ({ ...p, hideLogo: true }))} title="Remove logo" style={{ fontFamily: CPS_F, fontSize: 10, color: "#ccc", cursor: "pointer", lineHeight: 1 }}
-              onMouseEnter={e => e.currentTarget.style.color = "#B8574E"} onMouseLeave={e => e.currentTarget.style.color = "#ccc"}>×</span>
+            <div />
+            <OMark onHide={() => setProject(p => ({ ...p, hideLogo: true }))} />
           </div>
         )}
         <div style={{ borderBottom: "2.5px solid #000", marginBottom: 16 }} />

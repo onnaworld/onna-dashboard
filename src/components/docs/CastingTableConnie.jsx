@@ -1,7 +1,7 @@
 import React, { useState, useRef, useImperativeHandle } from "react";
 import { PRINT_CLEANUP_CSS } from "../../utils/helpers";
 import { showAlert } from "../../utils/modal";
-import { validateImg } from "../ui/DocHelpers";
+import { OMark, validateImg } from "../ui/DocHelpers";
 
 const CTB_F = "'Avenir', 'Avenir Next', 'Nunito Sans', sans-serif";
 const CTB_LS = 0.5;
@@ -70,7 +70,7 @@ const CastingTableConnie = React.forwardRef(function CastingTableConnieInner({ i
       </div>
 
       <div ref={printRef} style={{ padding: "16px 12px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4 }}><img src="/onna-default-logo.png" alt="ONNA" style={{ maxHeight: 30, maxWidth: 120, objectFit: "contain" }} /></div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4 }}><div /><OMark hidden={project.hideLogo} onHide={() => setProject(p => ({ ...p, hideLogo: true }))} onShow={() => setProject(p => ({ ...p, hideLogo: false }))} /></div>
         <div style={{ borderBottom: "2.5px solid #000", marginBottom: 16 }} />
         <div style={{ textAlign: "center", fontFamily: CTB_F, fontSize: 12, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 8 }}>CASTING</div>
 

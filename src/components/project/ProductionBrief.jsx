@@ -1,3 +1,4 @@
+import { OMark } from "../ui/DocHelpers";
 import React, { useState, useRef, useCallback, useEffect } from "react";
 
 const CS_FONT = "'Avenir','Avenir Next','Nunito Sans',sans-serif";
@@ -622,7 +623,7 @@ export default function ProductionBrief({
 
           {/* Logo header */}
           <div style={{ padding: "20px 16px 0" }}>
-            <img src="/onna-default-logo.png" alt="ONNA" style={{ maxHeight: 30, maxWidth: 120, objectFit: "contain" }} />
+            <div style={{ display: "flex", justifyContent: "flex-end" }}><OMark hidden={brief?.hideLogo} onHide={() => update(b => ({ ...b, hideLogo: true }))} onShow={() => update(b => ({ ...b, hideLogo: false }))} /></div>
             <div style={{ borderBottom: "2.5px solid #000", marginBottom: 12, marginTop: 4 }} />
             <div style={{ fontFamily: CS_FONT, fontSize: 12, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 10, textAlign: "center" }}>PRODUCTION BRIEF</div>
           </div>

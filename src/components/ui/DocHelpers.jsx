@@ -1,3 +1,4 @@
+import { ONNA_O_MARK } from "../../utils/onnaMark";
 import React, { Fragment, useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 
@@ -650,6 +651,20 @@ export const CSHighlightDot = ({ value, onClick, size = 8 }) => <span data-nopri
 
 // Re-export everything for convenience
 export { MAX_IMG_SIZE, validateImg, CS_FONT, CS_LS, CS_YELLOW, RA_FONT, RA_LS, RA_LS_HDR, RA_GREY, CT_FONT, CT_LS, CT_LS_HDR };
+// ONNA "O" mark for document headers (rebrand): sits in the top-right corner,
+// shown by default, removable with the x, restored with "+ ONNA O". Controls
+// carry every print-hide marker the different docs use.
+const OMark = ({ hidden, onHide, onShow, height = 30 }) => hidden
+  ? <div className="cps-noprint" data-hide="1" data-noprint onClick={onShow} title="Add the ONNA O back"
+      style={{ width: 100, height: 30, border: "1.5px dashed #ccc", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", fontSize: 9, color: "#aaa", letterSpacing: 0.5, fontFamily: "inherit" }}>+ ONNA O</div>
+  : <div style={{ position: "relative", display: "flex", justifyContent: "flex-end" }}>
+      <img src={ONNA_O_MARK} alt="ONNA" style={{ height, width: "auto", display: "block" }} />
+      {onHide && <span className="cps-noprint" data-hide="1" data-noprint onClick={onHide} title="Remove logo"
+        style={{ position: "absolute", top: -6, right: -10, fontSize: 10, color: "#ccc", cursor: "pointer", lineHeight: 1 }}
+        onMouseEnter={e => e.currentTarget.style.color = "#B8574E"} onMouseLeave={e => e.currentTarget.style.color = "#ccc"}>×</span>}
+    </div>;
+
+export { OMark };
 export { CSEditField, CSNameField, SignaturePad, CSEditTextarea, CSLogoSlot, CSResizableImage, CSHeadshot, CSXbtn, CSAddBtn };
 export { TIHl, TICell, TITableSection };
 export { DIETARY_TAGS, DIETARY_TAG_COLORS, DietaryTagSelect, DietaryMultiTagSelect, dietTagsOf, DIETARY_INIT };

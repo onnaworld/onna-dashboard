@@ -602,7 +602,7 @@ export default function Budget({
         <div id="actuals-print-area" style={{ padding:"40px 40px" }}>
           {/* Logo + header */}
           <div style={{ display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4 }}>
-            <CSLogoSlot label="Logo" image={actProdLogo} onUpload={setTrackerLogo} onRemove={()=>setTrackerLogo(null)} />
+            <div/><CSLogoSlot label="Logo" align="flex-end" image={actProdLogo} onUpload={setTrackerLogo} onRemove={()=>setTrackerLogo(null)} />
           </div>
           <div style={{ borderBottom:"2.5px solid #000",marginBottom:16 }} />
 

@@ -516,11 +516,11 @@ export default function InvoiceGenerator({ T, isMobile, invoiceStore, setInvoice
       <div ref={printRef} style={{ maxWidth: 900, margin: "0 auto", background: "#fff", fontFamily: F, color: "#1a1a1a", border: `1px solid ${T.border}`, borderRadius: 12, overflow: "hidden" }}>
         <div style={{ padding: "40px 40px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4 }}>
-            <CSLogoSlot label="Production Logo" image={active.logo} onUpload={(v) => setField("logo", v)} onRemove={() => setField("logo", null)} />
-            <div style={{ textAlign: "right" }}>
+            <div style={{ textAlign: "left" }}>
               <div style={{ fontSize: 18, fontWeight: 800, letterSpacing: 1.5, textTransform: "uppercase" }}>Invoice</div>
-              <Cell value={active.number} onChange={(v) => setField("number", v)} align="right" style={{ fontSize: 11, color: "#999" }} />
+              <Cell value={active.number} onChange={(v) => setField("number", v)} align="left" style={{ fontSize: 11, color: "#999" }} />
             </div>
+            <CSLogoSlot label="Production Logo" align="flex-end" image={active.logo} onUpload={(v) => setField("logo", v)} onRemove={() => setField("logo", null)} />
           </div>
           <div style={{ borderBottom: "2.5px solid #000", marginBottom: 16 }} />
 

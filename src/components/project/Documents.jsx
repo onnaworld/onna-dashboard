@@ -845,11 +845,11 @@ export default function Documents({
             {/* TOP BAR */}
             <div style={{padding:"40px 32px 0"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4}}>
-                <CSLogoSlot label="Production Logo" image={csData.productionLogo} onUpload={v=>csSetLogo("productionLogo",v)} onRemove={()=>csU("productionLogo",null)}/>
-                <div style={{display:"flex",gap:16,alignItems:"center",marginTop:-3,marginRight:10}}>
+                <div style={{display:"flex",gap:16,alignItems:"center",marginTop:-3,marginLeft:0}}>
                   <CSLogoSlot label="Agency Logo" image={csData.agencyLogo} onUpload={v=>csSetLogo("agencyLogo",v)} onRemove={()=>csU("agencyLogo",null)}/>
                   <CSLogoSlot label="Client Logo" image={csData.clientLogo} onUpload={v=>csSetLogo("clientLogo",v)} onRemove={()=>csU("clientLogo",null)}/>
                 </div>
+                <CSLogoSlot label="Production Logo" align="flex-end" image={csData.productionLogo} onUpload={v=>csSetLogo("productionLogo",v)} onRemove={()=>csU("productionLogo",null)}/>
               </div>
               <div style={{borderBottom:"2.5px solid #000",marginBottom:16}}/>
             </div>
@@ -980,11 +980,11 @@ export default function Documents({
 
         <div id="onna-ra-print" style={{background:"#fff",padding:"40px 40px",fontFamily:RA_FONT,color:"#1a1a1a",lineHeight:1.5,maxWidth:880,margin:"0 auto"}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4}}>
-            <CSLogoSlot label="Production Logo" image={raData.productionLogo} onUpload={v=>raU("productionLogo",v)} onRemove={()=>raU("productionLogo",null)}/>
             <div style={{display:"flex",gap:16,alignItems:"center",marginTop:-3}}>
               <CSLogoSlot label="Agency Logo" image={raData.agencyLogo} onUpload={v=>raU("agencyLogo",v)} onRemove={()=>raU("agencyLogo",null)}/>
               <CSLogoSlot label="Client Logo" image={raData.clientLogo} onUpload={v=>raU("clientLogo",v)} onRemove={()=>raU("clientLogo",null)}/>
             </div>
+            <CSLogoSlot label="Production Logo" align="flex-end" image={raData.productionLogo} onUpload={v=>raU("productionLogo",v)} onRemove={()=>raU("productionLogo",null)}/>
           </div>
           <div style={{borderBottom:"2.5px solid #000",marginBottom:16}}/>
           <div style={{textAlign:"center",fontFamily:RA_FONT,fontSize:12,fontWeight:700,letterSpacing:RA_LS_HDR,textTransform:"uppercase",marginBottom:16}}>RISK ASSESSMENT</div>
@@ -1222,7 +1222,7 @@ export default function Documents({
         <div style={{overflowX:"auto",margin:isMobile?"0 -16px":"0",padding:isMobile?"0 16px":"0"}}>
         <div id="onna-ct-print" style={{background:"#fff",padding:"40px 40px",fontFamily:CT_FONT,color:"#1a1a1a",lineHeight:1.5,maxWidth:880,margin:"0 auto",minWidth:600}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4}}>
-            <CSLogoSlot label="Production Logo" image={ctData.prodLogo} onUpload={v=>ctU("prodLogo",v)} onRemove={()=>ctU("prodLogo",null)}/>
+            <div/><CSLogoSlot label="Production Logo" align="flex-end" image={ctData.prodLogo} onUpload={v=>ctU("prodLogo",v)} onRemove={()=>ctU("prodLogo",null)}/>
           </div>
           <div style={{borderBottom:"2.5px solid #000",marginBottom:16}}/>
           <div style={{textAlign:"center",fontFamily:CT_FONT,fontSize:12,fontWeight:700,letterSpacing:CT_LS_HDR,textTransform:"uppercase",marginBottom:12}}>{ctContract.title}</div>
@@ -1524,11 +1524,11 @@ export default function Documents({
             {/* Header */}
             <div style={{padding:"40px 40px 0"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4}}>
-                <CSLogoSlot label="Production Logo" image={dietData.productionLogo} onUpload={v=>dietU("productionLogo",v)} onRemove={()=>dietU("productionLogo",null)}/>
                 <div style={{display:"flex",gap:16,alignItems:"center",marginTop:-3}}>
                   <CSLogoSlot label="Agency Logo" image={dietData.agencyLogo} onUpload={v=>dietU("agencyLogo",v)} onRemove={()=>dietU("agencyLogo",null)}/>
                   <CSLogoSlot label="Client Logo" image={dietData.clientLogo} onUpload={v=>dietU("clientLogo",v)} onRemove={()=>dietU("clientLogo",null)}/>
                 </div>
+                <CSLogoSlot label="Production Logo" align="flex-end" image={dietData.productionLogo} onUpload={v=>dietU("productionLogo",v)} onRemove={()=>dietU("productionLogo",null)}/>
               </div>
               <div style={{borderBottom:"2.5px solid #000",marginBottom:16}}/>
             </div>
@@ -1633,11 +1633,11 @@ export default function Documents({
           <div style={{maxWidth:800,margin:"0 auto",background:"#FFFFFF"}}>
             <div style={{padding:"40px 40px 0"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4}}>
-                <CSLogoSlot label="Production Logo" image={dietData.productionLogo} onUpload={v=>dietU("productionLogo",v)} onRemove={()=>dietU("productionLogo",null)}/>
                 <div style={{display:"flex",gap:16,alignItems:"center",marginTop:-3}}>
                   <CSLogoSlot label="Agency Logo" image={dietData.agencyLogo} onUpload={v=>dietU("agencyLogo",v)} onRemove={()=>dietU("agencyLogo",null)}/>
                   <CSLogoSlot label="Client Logo" image={dietData.clientLogo} onUpload={v=>dietU("clientLogo",v)} onRemove={()=>dietU("clientLogo",null)}/>
                 </div>
+                <CSLogoSlot label="Production Logo" align="flex-end" image={dietData.productionLogo} onUpload={v=>dietU("productionLogo",v)} onRemove={()=>dietU("productionLogo",null)}/>
               </div>
             </div>
             <div style={{padding:"20px 40px 10px",textAlign:"center"}}>

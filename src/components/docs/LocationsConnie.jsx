@@ -1,7 +1,7 @@
 import React, { useState, useRef, useImperativeHandle } from "react";
 import { PRINT_CLEANUP_CSS } from "../../utils/helpers";
 import { showAlert } from "../../utils/modal";
-import { validateImg, CS_FONT, CSLogoSlot } from "../ui/DocHelpers";
+import { OMark, validateImg, CS_FONT, CSLogoSlot } from "../ui/DocHelpers";
 
 let _locId = 0;
 export const mkLoc = () => ({ id: "loc" + (++_locId), name: "", address: "", rate: "", notes: "", status: "Scouted", images: [] });
@@ -204,7 +204,7 @@ ${PRINT_CLEANUP_CSS}
       </div>
 
       <div ref={printRef} style={{ padding: "20px 12px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4, flexWrap: _fitMobile ? "wrap" : "nowrap", gap: _fitMobile ? 8 : 0 }}><img src="/onna-default-logo.png" alt="ONNA" style={{ maxHeight: 30, maxWidth: 120, objectFit: "contain" }} /></div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4, flexWrap: _fitMobile ? "wrap" : "nowrap", gap: _fitMobile ? 8 : 0 }}><div /><OMark hidden={project.hideLogo} onHide={() => setProject(p => ({ ...p, hideLogo: true }))} onShow={() => setProject(p => ({ ...p, hideLogo: false }))} /></div>
         <div style={{ borderBottom: "2.5px solid #000", marginBottom: 16 }} />
         <div style={{ textAlign: "center", fontFamily: CS_FONT, fontSize: 12, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 6 }}>LOCATIONS DECK</div>
 

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, useImperativeHandle } from "react";
 import { PRINT_CLEANUP_CSS } from "../../utils/helpers";
 import { showAlert, showPrompt } from "../../utils/modal";
-import { validateImg } from "../ui/DocHelpers";
+import { OMark, validateImg } from "../ui/DocHelpers";
 
 const F = "'Avenir', 'Avenir Next', 'Nunito Sans', sans-serif";
 const LS = 0.5;
@@ -362,7 +362,7 @@ ${PRINT_CLEANUP_CSS}
       </div>
 
       <div ref={printRef} style={{ padding: "20px 12px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4, flexWrap: _fitMobile ? "wrap" : "nowrap", gap: _fitMobile ? 8 : 0 }}><img src="/onna-default-logo.png" alt="ONNA" style={{ maxHeight: 30, maxWidth: 120, objectFit: "contain" }} /></div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4, flexWrap: _fitMobile ? "wrap" : "nowrap", gap: _fitMobile ? 8 : 0 }}><div /><OMark hidden={project.hideLogo} onHide={() => setProject(p => ({ ...p, hideLogo: true }))} onShow={() => setProject(p => ({ ...p, hideLogo: false }))} /></div>
         <div style={{ borderBottom: "2.5px solid #000", marginBottom: 16 }} />
         <div style={{ textAlign: "center", fontFamily: F, fontSize: 12, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 6 }}>SHOT LIST</div>
 
