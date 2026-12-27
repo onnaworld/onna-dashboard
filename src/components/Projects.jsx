@@ -44,9 +44,20 @@ export default function Projects({
   const statusArchived = allProjectsMerged.filter(p => p.status === "Archived" && !archivedProjects.some(a => a.id === p.id));
   const allArchived = [...archivedProjects, ...statusArchived];
   const projects = allProjectsMerged.filter(p => (p.year === projectYear || p.client === "TEMPLATE") && p.status !== "Archived");
+  // Archiving is stored on the project row itself (status "Archived") so it
+  // syncs to every device; the old local archivedProjects list did not.
+  const setProjectStatus = (p, status) => {
+    setLocalProjects(prev => prev.map(lp => lp.id === p.id ? { ...lp, status } : lp));
+    api.put(`/api/projects/${p.id}`, { status }).catch(() => {});
+  };
+  const archiveProject = (p) => {
+    if (!p || p.client === "TEMPLATE") return;
+    setArchivedProjects(prev => prev.filter(a => a.id !== p.id));
+    setProjectStatus(p, "Archived");
+  };
   const unarchiveProject = (p) => {
     setArchivedProjects(prev => prev.filter(a => a.id !== p.id));
-    if (p.status === "Archived") setLocalProjects(prev => prev.map(lp => lp.id === p.id ? { ...lp, status: "Active" } : lp));
+    setProjectStatus(p, "Active");
   };
 
   if (selectedProject) return (
@@ -96,7 +107,7 @@ export default function Projects({
           const id = Number(e.dataTransfer.getData("projectId"));
           const proj = projects.find(p => p.id === id);
           if (proj?.client === "TEMPLATE") return;
-          if (proj) { setArchivedProjects(prev => [...prev, proj]); }
+          if (proj) { archiveProject(proj); }
           document.getElementById("archive-drop-zone").style.borderColor = "#d2d2d7";
           document.getElementById("archive-drop-zone").style.background = "transparent";
         }}
@@ -184,7 +195,7 @@ export default function Projects({
                   </button>
                 ) : (
                   <button
-                    onClick={e => { e.stopPropagation(); setArchivedProjects(prev => [...prev, p]); }}
+                    onClick={e => { e.stopPropagation(); archiveProject(p); }}
                     style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 5, padding: "7px", borderRadius: 9, background: "transparent", border: `1px solid ${T.borderSub}`, color: T.muted, fontSize: 12, cursor: "pointer", fontFamily: "inherit", fontWeight: 500, transition: "all 0.12s" }}
                     onMouseOver={e => { e.currentTarget.style.background = "#f5f5f7"; e.currentTarget.style.color = T.sub; }}
                     onMouseOut={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = T.muted; }}

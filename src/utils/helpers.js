@@ -1039,7 +1039,7 @@ export const exportToPDF = (content, title) => {
   <div class="co">ONNA FILM TV RADIO PRODUCTION SERVICES LLC<br>Office F1-022, Dubai, UAE<br>hello@onnaproduction.com</div>
 </div>
 ${content}
-<div class="ftr"><span>ONNA FILM TV RADIO PRODUCTION SERVICES LLC · DUBAI &amp; LONDON</span><span>Generated ${date}</span></div>
+<div class="ftr"><span>ONNA FILM TV RADIO PRODUCTION SERVICES LLC · DUBAI &amp; NEW YORK</span><span>Generated ${date}</span></div>
 </body></html>`;
 
   const iframe=document.createElement("iframe");iframe.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;border:none;z-index:-9999;opacity:0;";document.body.appendChild(iframe);
@@ -1113,8 +1113,8 @@ ${mapImg||mapLink}${weatherFields}${weatherHourlyPDF}${weatherImg}
   <div style="font-size:11px;background:${cs.emergency?.police?"transparent":"#FFFDE7"};padding:3px 6px;border-radius:2px"><strong>NEAREST POLICE STATION: </strong>${e(cs.emergency?.police)}</div>
 </div>
 ${cs.footer?.show !== false ? `<div style="border-top:2px solid #000;margin:16px 32px 0;padding:14px 0 20px;display:flex;justify-content:space-between;align-items:center">
-  <div><div style="font-size:10px;font-weight:700;${LS}color:#000">@ONNAPRODUCTION</div><div style="font-size:9px;color:#888;${LS}">DUBAI | LONDON</div></div>
-  <div style="text-align:right"><div style="font-size:10px;font-weight:600;color:#000;${LS}">WWW.ONNA.WORLD</div><div style="font-size:9px;color:#888;${LS}">HELLO@ONNAPRODUCTION.COM</div></div>
+  <div><div style="font-size:10px;font-weight:700;${LS}color:#000">@ONNAPRODUCTION</div><div style="font-size:9px;color:#888;${LS}">DUBAI | NEW YORK</div></div>
+  <div style="text-align:right"><div style="font-size:10px;font-weight:600;color:#000;${LS}">WWW.ONNAPRODUCTION.COM</div><div style="font-size:9px;color:#888;${LS}">HELLO@ONNAPRODUCTION.COM</div></div>
 </div>` : ""}
 </div>`;
   const csTitle = `${cs.label||"Day 1"} Call Sheet${cs.shootName?" | "+cs.shootName:""}`;
@@ -1162,7 +1162,7 @@ ${sectionHdr("LIABILITY WAIVER & ACKNOWLEDGMENT")}
 <div style="padding:8px 12px"><div style="font-size:10px;letter-spacing:0.5px;margin-bottom:8px;white-space:pre-wrap">${e(ra.waiverIntro)}</div>${waiverHTML}</div>
 ${sectionHdr("EMERGENCY RESPONSE PLAN")}
 <div style="padding:8px 12px">${emergencyHTML}</div>
-<div style="margin-top:60px;display:flex;justify-content:space-between;font-size:9px;${LS}color:#000"><div><div style="font-weight:700">@ONNAPRODUCTION</div><div>DUBAI | LONDON</div></div><div style="text-align:right"><div style="font-weight:700">WWW.ONNA.WORLD</div><div>HELLO@ONNAPRODUCTION.COM</div></div></div>
+<div style="margin-top:60px;display:flex;justify-content:space-between;font-size:9px;${LS}color:#000"><div><div style="font-weight:700">@ONNAPRODUCTION</div><div>DUBAI | NEW YORK</div></div><div style="text-align:right"><div style="font-weight:700">WWW.ONNAPRODUCTION.COM</div><div>HELLO@ONNAPRODUCTION.COM</div></div></div>
 </div>`;
   const raTitle = `${ra.label||"V1"} Risk Assessment${ra.shootName?" | "+ra.shootName:""}`;
   const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${raTitle}</title><style>*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important;}body{background:#fff;font-family:${F};padding:10mm 12mm;}@media print{@page{margin:0;size:A4;}}${PRINT_CLEANUP_CSS}</style></head><body>${body}<script>window.onload=function(){document.title="${raTitle.replace(/"/g,'\\"')}";window.print();};<\/script></body></html>`;
@@ -1235,7 +1235,7 @@ export const exportCastingPDF = (tables, columns, title) => {
   <div><img src="${dataUrl}" alt="ONNA"/></div>
 </div>
 ${tablesHTML}
-<div class="ftr"><span>ONNA FILM TV RADIO PRODUCTION SERVICES LLC · DUBAI &amp; LONDON</span><span>Generated ${date}</span></div>
+<div class="ftr"><span>ONNA FILM TV RADIO PRODUCTION SERVICES LLC · DUBAI &amp; NEW YORK</span><span>Generated ${date}</span></div>
 </body></html>`;
       const iframe=document.createElement("iframe");iframe.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;border:none;z-index:-9999;opacity:0;";document.body.appendChild(iframe);
       const _doc=iframe.contentDocument;_doc.open();_doc.write(html);_doc.close();
@@ -1535,3 +1535,8 @@ export function makeDocUpdater(projectId, vIdx, setStore, initTemplate, initLabe
 // ─── Extra contacts helpers ─────────────────────────────────────────────────
 export const getXContacts = (type, id) => { try { return JSON.parse(localStorage.getItem(`onna_xc_${type}_${id}`) || '[]'); } catch { return []; } };
 export const setXContacts = (type, id, arr) => { try { localStorage.setItem(`onna_xc_${type}_${id}`, JSON.stringify(arr)); } catch {} };
+
+// Footers saved on older documents still say "DUBAI | LONDON" / "WWW.ONNA.WORLD".
+// Upgrade those legacy values on read so every doc shows the current lines.
+const LEGACY_FOOTER = { "DUBAI | LONDON": "DUBAI | NEW YORK", "DUBAI & LONDON": "DUBAI | NEW YORK", "WWW.ONNA.WORLD": "WWW.ONNAPRODUCTION.COM", "ONNA.WORLD": "WWW.ONNAPRODUCTION.COM" };
+export const fixFooterLine = (v) => (typeof v === "string" && LEGACY_FOOTER[v.trim().toUpperCase()]) || v;

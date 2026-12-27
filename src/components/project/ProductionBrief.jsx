@@ -822,8 +822,8 @@ export default function ProductionBrief({
           {/* ONNA footer */}
           <div style={{ padding: "0 16px 16px" }}>
             <div style={{ marginTop: 24, display: "flex", justifyContent: "space-between", fontFamily: CS_FONT, fontSize: 9, letterSpacing: 0.5, color: "#000", borderTop: "2px solid #000", paddingTop: 10 }}>
-              <div><div style={{ fontWeight: 700 }}>@ONNAPRODUCTION</div><div>DUBAI | LONDON</div></div>
-              <div style={{ textAlign: "right" }}><div style={{ fontWeight: 700 }}>WWW.ONNA.WORLD</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
+              <div><div style={{ fontWeight: 700 }}>@ONNAPRODUCTION</div><div>DUBAI | NEW YORK</div></div>
+              <div style={{ textAlign: "right" }}><div style={{ fontWeight: 700 }}>WWW.ONNAPRODUCTION.COM</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
             </div>
           </div>
 

@@ -1237,9 +1237,9 @@ ${PRINT_CLEANUP_CSS}
             onMouseEnter={e => { e.currentTarget.style.color = "#333"; e.currentTarget.style.borderColor = "#999"; }} onMouseLeave={e => { e.currentTarget.style.color = "#999"; e.currentTarget.style.borderColor = "#ddd"; }}>+ ADD FOOTER</div>
         ) : (
           <div style={{ marginTop: 32, display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontFamily: CPS_F, fontSize: 9, letterSpacing: CPS_LS, color: "#000", borderTop: "2px solid #000", paddingTop: 12 }}>
-            <div><div style={{ fontWeight: 700 }}>@ONNAPRODUCTION</div><div>DUBAI | LONDON</div></div>
+            <div><div style={{ fontWeight: 700 }}>@ONNAPRODUCTION</div><div>DUBAI | NEW YORK</div></div>
             <div style={{ textAlign: "right", display: "flex", alignItems: "center", gap: 8 }}>
-              <div><div style={{ fontWeight: 700 }}>WWW.ONNA.WORLD</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
+              <div><div style={{ fontWeight: 700 }}>WWW.ONNAPRODUCTION.COM</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
               <span className="cps-noprint" onClick={() => setProject(p => ({ ...p, hideFooter: true }))} title="Remove footer" style={{ fontSize: 10, color: "#ccc", cursor: "pointer", lineHeight: 1 }}
                 onMouseEnter={e => e.currentTarget.style.color = "#B8574E"} onMouseLeave={e => e.currentTarget.style.color = "#ccc"}>×</span>
             </div>

@@ -1,3 +1,4 @@
+import { fixFooterLine } from "../../utils/helpers";
 import React, { useState, useRef, useEffect } from "react";
 import { estFmt, estRowTotal, estSectionTotal, isFeeSec, PRINT_CLEANUP_CSS, getEstPhases, estCalcPhaseTotals, estCalcCombinedTotals, flattenPhaseSections, emptyPhase } from "../../utils/helpers";
 import { EstHl, EstCell, EstSignaturePad, EST_F, EST_LS, EST_LS_HDR, EST_YELLOW, EST_SA_FIELDS, DEFAULT_TCS, DEFAULT_SA_INTRO, ESTIMATE_INIT } from "../ui/DocHelpers";
@@ -942,8 +943,8 @@ function EstimateView({ estData, onSet: _rawOnSet, exchangeRate = 0.27, pendingR
           const fd = estData.footer || {};
           const footerShow = fd.show !== false;
           const fl1 = fd.leftLine1  !== undefined ? fd.leftLine1  : "@ONNAPRODUCTION";
-          const fl2 = fd.leftLine2  !== undefined ? fd.leftLine2  : "DUBAI | LONDON";
-          const fr1 = fd.rightLine1 !== undefined ? fd.rightLine1 : "WWW.ONNA.WORLD";
+          const fl2 = fd.leftLine2  !== undefined ? fixFooterLine(fd.leftLine2)  : "DUBAI | NEW YORK";
+          const fr1 = fd.rightLine1 !== undefined ? fixFooterLine(fd.rightLine1) : "WWW.ONNAPRODUCTION.COM";
           const fr2 = fd.rightLine2 !== undefined ? fd.rightLine2 : "HELLO@ONNAPRODUCTION.COM";
           const setFd = (patch) => onSet(d => ({ ...d, footer: { ...(d.footer || {}), ...patch } }));
           if (!footerShow) return (

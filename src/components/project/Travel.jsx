@@ -1,3 +1,4 @@
+import { fixFooterLine } from "../../utils/helpers";
 import React, { useState, useRef } from "react";
 import { downloadStyledXlsx } from "../../utils/templateExport";
 
@@ -594,8 +595,8 @@ export default function Travel({
               const fd = tiData.footer || {};
               const footerShow = fd.show !== false;
               const fl1 = fd.leftLine1  !== undefined ? fd.leftLine1  : "@ONNAPRODUCTION";
-              const fl2 = fd.leftLine2  !== undefined ? fd.leftLine2  : "DUBAI | LONDON";
-              const fr1 = fd.rightLine1 !== undefined ? fd.rightLine1 : "WWW.ONNA.WORLD";
+              const fl2 = fd.leftLine2  !== undefined ? fixFooterLine(fd.leftLine2)  : "DUBAI | NEW YORK";
+              const fr1 = fd.rightLine1 !== undefined ? fixFooterLine(fd.rightLine1) : "WWW.ONNAPRODUCTION.COM";
               const fr2 = fd.rightLine2 !== undefined ? fd.rightLine2 : "HELLO@ONNAPRODUCTION.COM";
               if (!footerShow) return (
                 <div data-noprint style={{padding:"0 40px 32px"}}>

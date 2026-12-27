@@ -592,7 +592,7 @@ function OnnaDashboardInner() {
     return () => window.removeEventListener('keydown', handler);
   }, [performUndo,activeTab]);
   const addTodoFromInput = (text) => _addTodoFromInput(text, todoTopFilter, todoFilter, pushUndo, setProjectTodos, setPendingProjectTask, setTodos);
-  useEffect(()=>{try{localStorage.setItem('onna_archived_projects',JSON.stringify(archivedProjects))}catch{} if(globalHydratedRef.current) debouncedGlobalSave('archive',archivedProjects);},[archivedProjects]);
+  useEffect(()=>{try{localStorage.setItem('onna_archived_projects',JSON.stringify(archivedProjects))}catch{} /* archive state now syncs via project status, see global hydration */},[archivedProjects]);
   useEffect(()=>{try{localStorage.setItem('onna_billie_rates',JSON.stringify(billieRateCards));}catch{} if(globalHydratedRef.current) debouncedConfigSave('billie_rates',billieRateCards);},[billieRateCards]);
   useEffect(()=>{try{localStorage.setItem('onna_invoices',JSON.stringify(invoiceStore));}catch{} if(globalHydratedRef.current) debouncedConfigSave('invoice_documents',invoiceStore);},[invoiceStore]);
   useEffect(()=>{try{localStorage.setItem('onna_invoice_senders',JSON.stringify(senderProfiles));}catch{} if(globalHydratedRef.current) debouncedConfigSave('invoice_senders',senderProfiles);},[senderProfiles]);
@@ -877,7 +877,31 @@ function OnnaDashboardInner() {
           if (gd.todos && gd.todos.length) hydrateTodos(gd.todos);
           if (gd.ptodos && Object.keys(gd.ptodos).length) hydrateProjectTodos(gd.ptodos);
           if (gd.notes_list && Array.isArray(gd.notes_list)) hydrateDashNotes(gd.notes_list);
-          if (gd.archive) setArchive(gd.archive);
+          // The server "archive" key has held two different things: the
+          // Deleted bin (old migration, entries carry deletedAt/table) and,
+          // later, the archived-projects list. Loading the projects list into
+          // the Deleted bin, and never restoring archivedProjects from the
+          // server, is why archived projects kept resurfacing on other
+          // devices. Archive state now lives on the project itself
+          // (status "Archived", saved to /api/projects), so fold any legacy
+          // list into project status once, then clear the old key.
+          {
+            const ga = Array.isArray(gd.archive) ? gd.archive : [];
+            const isBin = ga.some(e => e && e.deletedAt && e.table);
+            if (isBin) setArchive(ga);
+            let lsArch = [];
+            if (!localStorage.getItem('onna_archive_migrated_v2')) { try { lsArch = JSON.parse(localStorage.getItem('onna_archived_projects') || '[]'); } catch {} }
+            const legacyIds = new Set([...(isBin ? [] : ga), ...lsArch].map(x => x && x.id).filter(Boolean));
+            if (legacyIds.size) {
+              const serverProjects = Array.isArray(projects) ? projects : [];
+              serverProjects.filter(sp => legacyIds.has(sp.id) && sp.status !== "Archived")
+                .forEach(sp => { api.put(`/api/projects/${sp.id}`, { status: "Archived" }).catch(() => {}); });
+              setLocalProjects(prev => prev.map(lp => legacyIds.has(lp.id) && lp.status !== "Archived" ? { ...lp, status: "Archived" } : lp));
+              setArchivedProjects([]);
+              if (!isBin && ga.length) globalApi.put('archive', []).catch(() => {});
+            }
+            try { localStorage.setItem('onna_archive_migrated_v2', String(Date.now())); } catch {}
+          }
           if (gd.sops) setSops(gd.sops);
           if (gd.user_config && gd.user_config.billie_rates && gd.user_config.billie_rates.length) setBillieRateCards(gd.user_config.billie_rates);
           if (gd.user_config && gd.user_config.invoice_documents && gd.user_config.invoice_documents.length) setInvoiceStore(gd.user_config.invoice_documents);

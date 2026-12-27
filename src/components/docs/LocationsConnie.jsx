@@ -347,8 +347,8 @@ ${PRINT_CLEANUP_CSS}
         )}
 
         <div style={{ marginTop: 32, display: "flex", justifyContent: "space-between", fontFamily: CS_FONT, fontSize: 9, letterSpacing: 0.5, color: "#000", borderTop: "2px solid #000", paddingTop: 12 }}>
-          <div><div style={{ fontWeight: 700 }}>@ONNAPRODUCTION</div><div>DUBAI | LONDON</div></div>
-          <div style={{ textAlign: "right" }}><div style={{ fontWeight: 700 }}>WWW.ONNA.WORLD</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
+          <div><div style={{ fontWeight: 700 }}>@ONNAPRODUCTION</div><div>DUBAI | NEW YORK</div></div>
+          <div style={{ textAlign: "right" }}><div style={{ fontWeight: 700 }}>WWW.ONNAPRODUCTION.COM</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
         </div>
       </div>
     </div>

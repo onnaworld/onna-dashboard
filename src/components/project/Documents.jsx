@@ -891,10 +891,10 @@ export default function Documents({
               <div style={{borderTop:"2px solid #000",margin:"16px 32px 0",padding:"14px 0 20px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:12}}>
                 <div>
                   <div style={{fontSize:10,fontWeight:700,letterSpacing:CS_LS,color:"#000"}}>@ONNAPRODUCTION</div>
-                  <div style={{fontSize:9,color:"#888",letterSpacing:CS_LS}}>DUBAI | LONDON</div>
+                  <div style={{fontSize:9,color:"#888",letterSpacing:CS_LS}}>DUBAI | NEW YORK</div>
                 </div>
                 <div style={{textAlign:"right"}}>
-                  <div style={{fontSize:10,fontWeight:600,color:"#000",letterSpacing:CS_LS}}>WWW.ONNA.WORLD</div>
+                  <div style={{fontSize:10,fontWeight:600,color:"#000",letterSpacing:CS_LS}}>WWW.ONNAPRODUCTION.COM</div>
                   <div style={{fontSize:9,color:"#888",letterSpacing:CS_LS}}>HELLO@ONNAPRODUCTION.COM</div>
                 </div>
                 <button onClick={()=>csSet(d=>({...d,footer:{...(d.footer||{}),show:false}}))} style={{background:"none",border:"1px solid #eee",borderRadius:4,fontSize:8,color:"#bbb",cursor:"pointer",padding:"2px 6px",whiteSpace:"nowrap",fontFamily:"inherit"}} onMouseEnter={e=>{e.currentTarget.style.color="#d32f2f";e.currentTarget.style.borderColor="#f5c6cb";}} onMouseLeave={e=>{e.currentTarget.style.color="#bbb";e.currentTarget.style.borderColor="#eee";}}>Remove Footer</button>
@@ -1041,8 +1041,8 @@ export default function Documents({
           </div>
 
           <div style={{marginTop:60,display:"flex",justifyContent:"space-between",fontFamily:RA_FONT,fontSize:9,letterSpacing:RA_LS_HDR,color:"#000"}}>
-            <div><div style={{fontWeight:700}}>@ONNAPRODUCTION</div><div>DUBAI | LONDON</div></div>
-            <div style={{textAlign:"right"}}><div style={{fontWeight:700}}>WWW.ONNA.WORLD</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
+            <div><div style={{fontWeight:700}}>@ONNAPRODUCTION</div><div>DUBAI | NEW YORK</div></div>
+            <div style={{textAlign:"right"}}><div style={{fontWeight:700}}>WWW.ONNAPRODUCTION.COM</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
           </div>
         </div>
       </div>
@@ -1277,8 +1277,8 @@ export default function Documents({
           </div>
 
           <div style={{marginTop:60,display:"flex",justifyContent:"space-between",fontFamily:CT_FONT,fontSize:9,letterSpacing:CT_LS_HDR,color:"#000",borderTop:"2px solid #000",paddingTop:12}}>
-            <div><div style={{fontWeight:700}}>@ONNAPRODUCTION</div><div>DUBAI | LONDON</div></div>
-            <div style={{textAlign:"right"}}><div style={{fontWeight:700}}>WWW.ONNA.WORLD</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
+            <div><div style={{fontWeight:700}}>@ONNAPRODUCTION</div><div>DUBAI | NEW YORK</div></div>
+            <div style={{textAlign:"right"}}><div style={{fontWeight:700}}>WWW.ONNAPRODUCTION.COM</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
           </div>
         </div>
         </div>
@@ -1617,8 +1617,8 @@ export default function Documents({
             <div style={{padding:"0 32px 32px"}}>
               {dietData.footer?.show !== false ? (
                 <div style={{marginTop:32,display:"flex",justifyContent:"space-between",alignItems:"center",fontFamily:CS_FONT,fontSize:9,letterSpacing:0.5,color:"#000",borderTop:"2px solid #000",paddingTop:12,gap:12}}>
-                  <div><div style={{fontWeight:700}}>@ONNAPRODUCTION</div><div>DUBAI | LONDON</div></div>
-                  <div style={{textAlign:"right"}}><div style={{fontWeight:700}}>WWW.ONNA.WORLD</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
+                  <div><div style={{fontWeight:700}}>@ONNAPRODUCTION</div><div>DUBAI | NEW YORK</div></div>
+                  <div style={{textAlign:"right"}}><div style={{fontWeight:700}}>WWW.ONNAPRODUCTION.COM</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
                   <button data-noprint="1" onClick={()=>dietSet(d=>({...d,footer:{...(d.footer||{}),show:false}}))} style={{background:"none",border:"1px solid #eee",borderRadius:4,fontSize:8,color:"#bbb",cursor:"pointer",padding:"2px 6px",whiteSpace:"nowrap",fontFamily:"inherit"}} onMouseEnter={e=>{e.currentTarget.style.color="#d32f2f";e.currentTarget.style.borderColor="#f5c6cb";}} onMouseLeave={e=>{e.currentTarget.style.color="#bbb";e.currentTarget.style.borderColor="#eee";}}>Remove Footer</button>
                 </div>
               ) : (
@@ -1662,8 +1662,8 @@ export default function Documents({
             <div style={{padding:"0 40px 40px"}}>
               {dietData.footer?.show !== false ? (
                 <div style={{marginTop:32,display:"flex",justifyContent:"space-between",alignItems:"center",fontFamily:CS_FONT,fontSize:9,letterSpacing:0.5,color:"#000",borderTop:"2px solid #000",paddingTop:12,gap:12}}>
-                  <div><div style={{fontWeight:700}}>@ONNAPRODUCTION</div><div>DUBAI | LONDON</div></div>
-                  <div style={{textAlign:"right"}}><div style={{fontWeight:700}}>WWW.ONNA.WORLD</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
+                  <div><div style={{fontWeight:700}}>@ONNAPRODUCTION</div><div>DUBAI | NEW YORK</div></div>
+                  <div style={{textAlign:"right"}}><div style={{fontWeight:700}}>WWW.ONNAPRODUCTION.COM</div><div>HELLO@ONNAPRODUCTION.COM</div></div>
                   <button data-noprint="1" onClick={()=>dietSet(d=>({...d,footer:{...(d.footer||{}),show:false}}))} style={{background:"none",border:"1px solid #eee",borderRadius:4,fontSize:8,color:"#bbb",cursor:"pointer",padding:"2px 6px",whiteSpace:"nowrap",fontFamily:"inherit"}} onMouseEnter={e=>{e.currentTarget.style.color="#d32f2f";e.currentTarget.style.borderColor="#f5c6cb";}} onMouseLeave={e=>{e.currentTarget.style.color="#bbb";e.currentTarget.style.borderColor="#eee";}}>Remove Footer</button>
                 </div>
               ) : (
