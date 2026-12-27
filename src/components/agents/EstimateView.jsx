@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { estFmt, estRowTotal, estSectionTotal, isFeeSec, PRINT_CLEANUP_CSS, getEstPhases, estCalcPhaseTotals, estCalcCombinedTotals, flattenPhaseSections, emptyPhase } from "../../utils/helpers";
 import { EstHl, EstCell, EstSignaturePad, EST_F, EST_LS, EST_LS_HDR, EST_YELLOW, EST_SA_FIELDS, DEFAULT_TCS, DEFAULT_SA_INTRO, ESTIMATE_INIT } from "../ui/DocHelpers";
 import { CSLogoSlot } from "../ui/DocHelpers";
+import { ONNA_O_MARK } from "../../utils/onnaMark";
 import { downloadStyledXlsxMultiSheet } from "../../utils/templateExport";
 
 const EST_CURRENCIES = [
@@ -631,7 +632,14 @@ function EstimateView({ estData, onSet: _rawOnSet, exchangeRate = 0.27, pendingR
 
       <div ref={printRef} id="onna-est-print" style={{ padding:_narrow?"20px 16px":"40px 40px" }}>
         <div style={{ display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4 }}>
-          <CSLogoSlot label="Production Logo" image={prodLogo} onUpload={logoSet} onRemove={()=>logoSet(null)} />
+          {/* Rebrand: the ONNA "O" mark sits top-right, as on onnaproduction.com, replacing the wordmark logo slot. On by default (oMark undefined), removable (null), replaceable (data URL). */}
+          <div />
+          {estData.oMark === null
+            ? <div data-noprint onClick={()=>onSet(d=>{const n={...d};delete n.oMark;return n;})} title="Add the ONNA O back"
+                style={{ width:100, height:30, border:"1.5px dashed #ccc", borderRadius:4, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", fontSize:9, color:"#aaa", letterSpacing:EST_LS, fontFamily:EST_F }}>+ ONNA O</div>
+            : <div style={{ display:"flex", justifyContent:"flex-end" }}>
+                <CSLogoSlot label="Logo" align="flex-end" image={estData.oMark || ONNA_O_MARK} onUpload={v=>onSet(d=>({...d, oMark:v}))} onRemove={()=>onSet(d=>({...d, oMark:null}))} />
+              </div>}
         </div>
         <div style={{ borderBottom:"2.5px solid #000",marginBottom:16 }} />
 
