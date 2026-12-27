@@ -912,7 +912,7 @@ function EstimateView({ estData, onSet: _rawOnSet, exchangeRate = 0.27, pendingR
                   <div key={lbl} style={{display:"flex",gap:8,marginBottom:8,alignItems:"baseline"}}>
                     <span style={{fontFamily:EST_F,fontSize:10,fontWeight:500,letterSpacing:EST_LS,minWidth:80}}>{lbl}</span>
                     <div style={{flex:1,borderBottom:"1px solid #ccc",minHeight:20}}>
-                      <EstCell value={saSigs[s.side+"_"+lbl]||""} onChange={v=>onSet(d=>({...d,saSigs:{...(d.saSigs||{}),[s.side+"_"+lbl]:v}}))} /></div>
+                      <EstCell placeholder="" value={saSigs[s.side+"_"+lbl]||""} onChange={v=>onSet(d=>({...d,saSigs:{...(d.saSigs||{}),[s.side+"_"+lbl]:v}}))} /></div>
                   </div>))}
               </div>))}
           </div>
